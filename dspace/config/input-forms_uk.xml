@@ -146,10 +146,10 @@
 		 <dc-schema>dc</dc-schema>
          <dc-element>description</dc-element>
          <dc-qualifier>abstract</dc-qualifier>
-         <repeatable>false</repeatable>
+         <repeatable>true</repeatable>
          <label>Анотація</label>
          <input-type>textarea</input-type>
-         <hint>Введіть нижче короткий зміст (резюме) для матеріалу. </hint>
+         <hint>Введіть нижче короткий зміст (резюме) для матеріалу. Натисніть «Додати ще», щоб додати ще одну анотацію (наприклад, англійською мовою). </hint>
          <required></required>
        </field>
 
@@ -291,6 +291,10 @@
      <pair>
        <displayed-value>Підручники, навчальні посібники та практикуми</displayed-value>
        <stored-value>books</stored-value>
+     </pair>
+     <pair>
+       <displayed-value>Тези доповідей</displayed-value>
+       <stored-value>abstracts</stored-value>
      </pair>
    </value-pairs>
 
