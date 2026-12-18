@@ -467,8 +467,6 @@ public class ItemTag extends TagSupport
             
             if (values.length > 0)
             {
-                out.print("<tr><td class=\"metadataFieldLabel\">");
-
                 String label = null;
                 try
                 {
@@ -483,6 +481,39 @@ public class ItemTag extends TagSupport
                     label = LocaleSupport.getLocalizedMessage(pageContext,
                             "metadata." + field);
                 }
+
+                // Display English abstracts separately so their language is
+                // clear in the regular item view.
+                if ("dc.description.abstract".equals(field))
+                {
+                    List<Metadatum> abstracts = new ArrayList<Metadatum>();
+                    List<Metadatum> englishAbstracts = new ArrayList<Metadatum>();
+                    for (Metadatum value : values)
+                    {
+                        if (value != null && value.value != null)
+                        {
+                            if (isEnglish(value.language))
+                            {
+                                englishAbstracts.add(value);
+                            }
+                            else
+                            {
+                                abstracts.add(value);
+                            }
+                        }
+                    }
+
+                    if (!englishAbstracts.isEmpty())
+                    {
+                        printAbstractRow(out, abstracts, label);
+                        printAbstractRow(out, englishAbstracts,
+                                LocaleSupport.getLocalizedMessage(pageContext,
+                                        "metadata.dc.description.abstract.en"));
+                        continue;
+                    }
+                }
+
+                out.print("<tr><td class=\"metadataFieldLabel\">");
                 
                 out.print(label);
                 out.print(":&nbsp;</td><td class=\"metadataFieldValue\">");
@@ -635,6 +666,35 @@ public class ItemTag extends TagSupport
             out.println("<br/><br/>");
             showLicence();
         }
+    }
+
+    private boolean isEnglish(String language)
+    {
+        return language != null && (language.equalsIgnoreCase("en")
+                || language.regionMatches(true, 0, "en_", 0, 3)
+                || language.regionMatches(true, 0, "en-", 0, 3));
+    }
+
+    private void printAbstractRow(JspWriter out, List<Metadatum> values,
+            String label) throws IOException
+    {
+        if (values.isEmpty())
+        {
+            return;
+        }
+
+        out.print("<tr><td class=\"metadataFieldLabel\">");
+        out.print(label);
+        out.print(":&nbsp;</td><td class=\"metadataFieldValue\">");
+        for (int i = 0; i < values.size(); i++)
+        {
+            if (i > 0)
+            {
+                out.print("<br />");
+            }
+            out.print(Utils.addEntities(values.get(i).value));
+        }
+        out.println("</td></tr>");
     }
 
     /**
