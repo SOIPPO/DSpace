@@ -1603,11 +1603,11 @@
             <name>Sonatype Releases Repository</name>
             <url>https://oss.sonatype.org/content/repositories/releases/</url>
         </repository>
-        <!--Nor sonatype nor maven central appear to still contain org.restlet.jee:org.restlet.ext.servlet:jar:2.1.1 any more. No problem if it is in your local repo. Build fail if it isn't-->
+        <!--Nor sonatype nor maven central appear to still contain org.restlet.jee:org.restlet.ext.servlet:jar:2.1.1 any more. Serve it from the project local-repo.-->
         <repository>
-            <id>restlet</id>
-            <name>restlet</name>
-            <url>http://maven.restlet.org</url>
+            <id>local-repo</id>
+            <name>Local Project Repository</name>
+            <url>file://${root.basedir}/local-repo</url>
         </repository>
     </repositories>
 
